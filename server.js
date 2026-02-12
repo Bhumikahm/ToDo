@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 // Routes
-app.get('/todos', async (req, res) => {
+app.get('/', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT * FROM todos ORDER BY id DESC');
     res.json(rows);
@@ -60,6 +60,4 @@ app.delete('/todos/:id', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+
